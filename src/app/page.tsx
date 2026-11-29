@@ -3,6 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import { ContactDesk } from "@/components/contact-desk";
 import { FilmGrid } from "@/components/film-grid";
+import { FlagshipCase, ResearchOverview } from "@/components/flagship-case";
 import { HeroPortal } from "@/components/hero-portal";
 import { MethodBoards } from "@/components/method-boards";
 import {
@@ -75,6 +76,10 @@ export default function HomePage() {
           >
             {textPortfolioModule.title}
           </a>
+        </div>
+        <div className="mt-8 space-y-6">
+          <FlagshipCase />
+          <ResearchOverview linked />
         </div>
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {panels.map((panel) => {

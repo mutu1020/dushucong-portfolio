@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { assetUrl } from "@/lib/base-path";
+import { FlagshipCase, ResearchOverview } from "@/components/flagship-case";
 import { assetLibraryImages, getNextWork, getWork, works } from "@/lib/content";
 import { resolveFigure, resolveFigures } from "@/lib/stills";
 
@@ -136,6 +137,17 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
         </div>
       </div>
       )}
+
+      {hasFilm ? (
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <FlagshipCase linked={false} />
+        </div>
+      ) : null}
+      {work.slug === "find-the-next-story" ? (
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <ResearchOverview />
+        </div>
+      ) : null}
 
       {!isAssetLibrary && (frames.length > 0 || extra.length > 0) ? (
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6">
