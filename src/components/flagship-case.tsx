@@ -209,6 +209,18 @@ export function ResearchOverview({ variant = "full" }: { variant?: "teaser" | "f
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={still} />
         </li>
+        <li>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/02-libtv-outline.png")} alt="策划层思维导图" className={still} />
+        </li>
+        <li>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/03-storyboard-01-04.png")} alt="执行层分镜表" className={still} />
+        </li>
+        <li>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/03-storyboard-05-08.png")} alt="执行层分镜表" className={still} />
+        </li>
       </ul>
     </div>
   );
