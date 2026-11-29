@@ -92,7 +92,12 @@ export function FilmGrid({ featured = false }: { featured?: boolean }) {
       {list.map((film) => (
         <li key={film.id} id={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
           {featured ? (
-            <FilmPoster title={film.title} src={film.src} poster={film.poster} />
+            <FilmPoster
+              title={film.title}
+              src={assetUrl(film.src)}
+              poster={assetUrl(film.poster)}
+              portrait={film.id === "emoji-banana-pro"}
+            />
           ) : (
             <figure>
               <video

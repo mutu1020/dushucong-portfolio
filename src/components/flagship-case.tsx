@@ -58,7 +58,6 @@ export function FlagshipCase({
             alt="NanoBanana 定制表情包"
             className="h-auto w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10"
           />
-          <figcaption className="mt-3 text-sm leading-6 text-[#3F3D39]">视频封面</figcaption>
           {showFilm ? (
             <video
               className="mt-4 h-auto w-full rounded-[1.25rem] bg-[#F7F5F1] object-contain ring-1 ring-black/10"
@@ -130,7 +129,7 @@ export function FlagshipCase({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
             <p className="mt-2 text-xs leading-5 text-[#3F3D39]">
-              剪辑包装。片上标题「<Mark>把经验变成AI可执行的系统</Mark>」「<Mark>能力决定了AI能做多快</Mark>」。
+              片上标题「<Mark>把经验变成AI可执行的系统</Mark>」「<Mark>能力决定了AI能做多快</Mark>」。
             </p>
           </li>
           <li className="w-16 sm:w-20">
