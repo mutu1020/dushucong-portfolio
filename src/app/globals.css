@@ -304,6 +304,11 @@
   perspective-origin: 50% 42%;
 }
 
+.featured-strip {
+  perspective: 1600px;
+  perspective-origin: 50% 42%;
+}
+
 .film-detail-in {
   animation: film-detail-in 0.55s cubic-bezier(0.16, 0.84, 0.24, 1);
 }

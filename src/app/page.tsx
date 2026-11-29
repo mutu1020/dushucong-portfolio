@@ -4,7 +4,7 @@ import { ContactDesk } from "@/components/contact-desk";
 import { HeroPortal } from "@/components/hero-portal";
 import { FilmCoverflow } from "@/components/film-coverflow";
 import { MethodBoards } from "@/components/method-boards";
-import { ScurveGallery, type GalleryPanel } from "@/components/scurve-gallery";
+import { FeaturedStrip, type GalleryPanel } from "@/components/featured-strip";
 import {
   careerEntries,
   education,
@@ -16,6 +16,7 @@ import {
   works,
   type Work,
 } from "@/lib/content";
+import { assetUrl } from "@/lib/base-path";
 import { resolveFigures } from "@/lib/stills";
 
 const featuredOrder = [
@@ -50,6 +51,7 @@ export default function HomePage() {
         image,
         external: Boolean(work.href?.startsWith("http")),
         metric: work.metric,
+        video: work.slug === "ai-custom-emoji" ? assetUrl("/works/emoji-banana-pro.mp4") : undefined,
       },
     ];
   });
@@ -74,7 +76,7 @@ export default function HomePage() {
           </a>
         </div>
         <div className="mt-6">
-          <ScurveGallery panels={panels} />
+          <FeaturedStrip panels={panels} />
         </div>
       </section>
 
