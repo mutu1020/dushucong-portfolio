@@ -5,7 +5,6 @@ import { ContactDesk } from "@/components/contact-desk";
 import { FilmGrid } from "@/components/film-grid";
 import { FlagshipCase, ResearchOverview } from "@/components/flagship-case";
 import { HeroPortal } from "@/components/hero-portal";
-import { VoiceoverCase } from "@/components/voiceover-case";
 import { MethodBoards } from "@/components/method-boards";
 import {
   careerEntries,
@@ -65,7 +64,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-black/10 pb-6">
           <div>
             <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">最近作品</p>
-            <h2 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19] sm:text-5xl">精选作品与工作方法</h2>
+            <h2 className="theme-plate mt-3 text-3xl leading-tight sm:text-4xl">精选作品与工作方法</h2>
           </div>
           <a
             href={textPortfolioModule.href}
@@ -80,9 +79,14 @@ export default function HomePage() {
           <FlagshipCase />
           <ResearchOverview linked />
         </div>
-        <div className="mt-10 rounded-2xl border border-black/10 bg-white px-4 py-6 sm:px-6 sm:py-8">
-          <VoiceoverCase />
-        </div>
+        <Link
+          href="/works/libtv-ai-portrait"
+          className="mt-10 block rounded-2xl border border-black/10 bg-white px-4 py-6 sm:px-6 sm:py-8"
+        >
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">案例</p>
+          <h3 className="theme-plate mt-3 text-3xl leading-tight sm:text-4xl">「AI 科技口播短视频项目」案例</h3>
+          <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">查看案例</p>
+        </Link>
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {panels.map((panel) => {
             const card = (
@@ -114,7 +118,7 @@ export default function HomePage() {
         </ul>
 
         <div className="mt-16">
-          <h3 className="border-b border-black/10 pb-4 font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">《AIGC作品短片》</h3>
+          <h3 className="theme-plate text-3xl leading-tight sm:text-4xl">《AIGC作品短片》</h3>
           <div className="mt-6">
             <FilmGrid />
           </div>
@@ -123,8 +127,8 @@ export default function HomePage() {
 
       <section id="system" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="border-b border-black/10 pb-6">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">我会什么</p>
-          <h2 className="mt-3 max-w-xl text-3xl leading-tight text-[#1C1B19] sm:text-4xl">选题、分镜、研究与方法</h2>
+          <h2 className="theme-plate text-3xl leading-tight sm:text-4xl">我会什么</h2>
+          <p className="mt-4 max-w-xl text-lg leading-snug text-[#1C1B19]">选题、分镜、研究与方法</p>
         </div>
         <div className="mt-8 max-w-3xl space-y-4 text-sm leading-7 text-[#3F3D39] sm:text-base">
           {profileBody.map((line) => (
@@ -140,7 +144,7 @@ export default function HomePage() {
           ))}
         </ul>
         <div className="mt-16">
-          <h3 className="border-b border-black/10 pb-4 font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">《完整工作流》</h3>
+          <h3 className="theme-plate text-3xl leading-tight sm:text-4xl">《完整工作流》</h3>
           <div className="mt-6">
             <MethodBoards />
           </div>
@@ -149,10 +153,10 @@ export default function HomePage() {
 
       <section id="timeline" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="border-b border-black/10 pb-6">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">经历</p>
-          <h2 className="mt-3 max-w-3xl text-3xl leading-tight text-[#1C1B19] sm:text-4xl">
+          <h2 className="theme-plate text-3xl leading-tight sm:text-4xl">经历</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-snug text-[#1C1B19]">
             {education}，以及三段编导与运营任职。
-          </h2>
+          </p>
         </div>
         <ol className="mt-8 grid grid-cols-1 gap-4">
           {careerEntries.map((entry) => (

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { assetUrl } from "@/lib/base-path";
 
@@ -23,8 +24,11 @@ const beats = [
   { index: "03", title: "结尾", body: "引发互动，打包评论拿走。" },
 ];
 
-const pair = "grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10";
-const frame = "w-full rounded-[1.25rem] bg-white object-contain object-left ring-1 ring-black/10";
+const still = "h-auto w-full rounded-[1.15rem] bg-white object-contain ring-1 ring-black/10";
+
+function Mark({ children }: { children: ReactNode }) {
+  return <span className="font-medium text-[#7A6244]">{children}</span>;
+}
 
 export function FlagshipCase({
   linked = true,
@@ -41,8 +45,8 @@ export function FlagshipCase({
     <div>
       <header className="border-b border-black/10 pb-5">
         <p className="font-mono text-[11px] tracking-[0.28em] text-[#7A6244]">DS-W001</p>
-        <Title className="font-display mt-3 text-[clamp(4.5rem,9vw,7.25rem)] leading-[0.9] tracking-tight">
-          <span className="text-[#1C1B19]">代表</span><span className="text-[#8C7352]">作品</span>
+        <Title className="theme-plate font-display mt-3 text-[clamp(4.5rem,9vw,7.25rem)] leading-[0.9] tracking-tight">
+          代表作品
         </Title>
       </header>
 
@@ -52,12 +56,12 @@ export function FlagshipCase({
           <img
             src={assetUrl("/works/case/05-douyin-nanobanana-emoji.jpg")}
             alt="NanoBanana 定制表情包"
-            className="max-h-[460px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10"
+            className="h-auto w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10"
           />
           <figcaption className="mt-3 text-sm leading-6 text-[#3F3D39]">视频封面</figcaption>
           {showFilm ? (
             <video
-              className="mt-4 max-h-[360px] w-full rounded-[1.25rem] bg-[#F7F5F1] object-contain ring-1 ring-black/10"
+              className="mt-4 h-auto w-full rounded-[1.25rem] bg-[#F7F5F1] object-contain ring-1 ring-black/10"
               aria-label="AI 定制表情包"
               controls
               playsInline
@@ -120,89 +124,67 @@ export function FlagshipCase({
         </div>
       </div>
 
-      <div className="mt-12 space-y-10 border-t border-black/10 pt-8">
-        <div className={pair}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={assetUrl("/works/case/02-production-monitor.png")}
-            alt=""
-            className={`${frame} max-h-[280px]`}
-          />
-          <p className="text-sm leading-7 text-[#3F3D39]">
-            剪辑包装。片上标题是「把经验变成AI可执行的系统」和「能力决定了AI能做多快」，不是 NanoBanana 定制表情包成片。
+      <div className="mt-12 border-t border-black/10 pt-8">
+        <ul className="grid grid-cols-3 items-start gap-3 sm:gap-4">
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className={still} />
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetUrl("/works/case/04-douyin-newyear-wallpaper.jpg")} alt="今天要避雷的是" className={still} />
+          </li>
+          <li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetUrl("/works/case/03-douyin-ai-batch-images.jpg")} alt="我拍的 / AI改的" className={still} />
+          </li>
+        </ul>
+        <div className="mt-6 max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39]">
+          <p>
+            剪辑包装。片上标题是「<Mark>把经验变成AI可执行的系统</Mark>」和「<Mark>能力决定了AI能做多快</Mark>」，不是 NanoBanana 定制表情包成片。
           </p>
-        </div>
-        <div className={pair}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={assetUrl("/works/case/03-reuse-two-phones.png")}
-            alt="今天要避雷的是，以及我拍的 / AI改的"
-            className={`${frame} max-h-[240px]`}
-          />
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">复用</p>
-            <p className="mt-3 text-base text-[#1C1B19]">同一个结构反复用，证明可行性。</p>
-            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
-              重复的钩子是「今天要避雷的是」，后面接一组 AI 副业选题。
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
-              @彬彬AI说 · 01月07日 · 「第10集 | AI定制新年壁纸？邪修教程20秒拆解！」赞 9433、评论 276、收藏 8800、转发 1474。合集「挑战一年100个AI搞钱项目」。
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
-              另一条已发布短片，不是同一套「避雷拆解」。@彬彬AI说 · 2025年12月22日 · 「我拍的 / AI改的 / 其实全部都是AI批量出图了」。赞 5573、评论 324、收藏 5139、转发 659。
-            </p>
-          </div>
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">复用</p>
+          <p className="text-base text-[#1C1B19]">同一个结构反复用，证明可行性。</p>
+          <p>
+            重复的钩子是「<Mark>今天要避雷的是</Mark>」，后面接一组 AI 副业选题。
+          </p>
+          <p>
+            @彬彬AI说 · 01月07日 · 「第10集 | AI定制新年壁纸？邪修教程20秒拆解！」
+            <Mark>赞 9433、评论 276、收藏 8800、转发 1474</Mark>。合集「挑战一年100个AI搞钱项目」。
+          </p>
+          <p>
+            另一条已发布短片，不是同一套「避雷拆解」。@彬彬AI说 · 2025年12月22日 · 「我拍的 / AI改的 / 其实全部都是AI批量出图了」。
+            <Mark>赞 5573、评论 324、收藏 5139、转发 659</Mark>。
+          </p>
         </div>
       </div>
     </div>
   );
 }
 
-const researchMetrics = [
-  { value: "515", label: "视频总数" },
-  { value: "12", label: "达人数量" },
-  { value: "1557.6 万", label: "累计点赞" },
-  { value: "445.1 万", label: "累计收藏" },
-  { value: "39.3 万", label: "累计评论" },
-  { value: "285.4 万", label: "累计分享" },
-];
-
 export function ResearchOverview({ linked = false }: { linked?: boolean }) {
   return (
     <div className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-5 sm:p-8">
-      <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">选题与账号研究</p>
-      <h3 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19] sm:text-5xl">竞品达人视频数据全景</h3>
-      <p className="mt-4 max-w-3xl text-sm leading-7 text-[#3F3D39]">
-        深度追踪头部科技类达人内容表现，从互动数据到内容标签，从人群画像到热评洞察，全方位呈现竞品内容生态的真实面貌。
-      </p>
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {researchMetrics.map((item) => (
-          <li key={item.label} className="rounded-xl border border-black/10 bg-[#F7F5F1] px-4 py-3">
-            <p className="text-xl text-[#1C1B19]">{item.value}</p>
-            <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#5C5954]">{item.label}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="theme-plate">
+        <p className="font-mono text-[11px] tracking-[0.18em]">选题与账号研究</p>
+        <h3 className="mt-1 text-3xl leading-tight sm:text-4xl">竞品达人视频数据全景</h3>
+      </div>
       <ul className="mt-8 space-y-6">
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={assetUrl("/works/case/01-competitor-data-overview.png")}
-            alt="竞品达人视频数据全景"
-            className={`${frame} max-h-[280px] max-w-[720px]`}
-          />
+          <img src={assetUrl("/works/case/01-competitor-data-overview.png")} alt="竞品达人视频数据全景" className={still} />
         </li>
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className={`${frame} max-h-[260px] max-w-[720px]`} />
+          <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className={still} />
         </li>
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className={`${frame} max-h-[260px] max-w-[720px]`} />
+          <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className={still} />
         </li>
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={`${frame} max-h-[260px] max-w-[720px]`} />
+          <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={still} />
         </li>
       </ul>
       {linked ? (

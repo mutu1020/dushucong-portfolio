@@ -81,7 +81,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
+          <h1 className="theme-plate mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">{work.title}</h1>
           {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#3F3D39]">{work.note}</p> : null}
           <div className="mt-10 grid grid-cols-1 items-start gap-x-5 gap-y-8 md:grid-cols-12">
             {assetLibraryImages.map((file, index) => (
@@ -90,7 +90,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 <img
                   src={assetUrl(file)}
                   alt=""
-                  className={`w-full object-contain ${index === 0 ? "max-h-[420px]" : "max-h-[320px]"}`}
+                  className="h-auto w-full object-contain"
                 />
               </figure>
             ))}
@@ -104,7 +104,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             <img
               src={cover}
               alt=""
-              className="max-h-[420px] w-full object-contain"
+              className="h-auto w-full object-contain"
             />
           </figure>
         ) : (
@@ -114,7 +114,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
+          <h1 className="theme-plate mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">{work.title}</h1>
           {work.cardEn ? (
             <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#8C7352]">{work.cardEn.replaceAll("\n", " ")}</p>
           ) : null}
@@ -151,7 +151,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           {frames.map((shot) => (
             <figure key={shot.code} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={shot.src} alt={shot.label} className="max-h-[360px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
+              <img src={shot.src} alt={shot.label} className="h-auto w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
               <figcaption className="text-sm leading-7 text-[#3F3D39]">
                 <span className="mr-3 font-mono text-[11px] text-[#8C7352]">{shot.code}</span>
                 {shot.label}
@@ -161,7 +161,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           {extra.map((src) => (
             <figure key={src} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="max-h-[360px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
+              <img src={src} alt="" className="h-auto w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
               <figcaption className="text-sm leading-7 text-[#3F3D39]">{work.filedAs}</figcaption>
             </figure>
           ))}
