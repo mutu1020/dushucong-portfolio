@@ -197,7 +197,7 @@ export function FilmCoverflow() {
     <div>
       <div
         ref={stageRef}
-        className="coverflow-stage relative mx-auto h-[min(58vh,460px)] min-h-[280px] w-full max-w-[1100px] cursor-grab touch-pan-y active:cursor-grabbing"
+        className="coverflow-stage relative mx-auto h-[min(62vh,520px)] min-h-[300px] w-full max-w-[1100px] cursor-grab touch-pan-y active:cursor-grabbing"
         onPointerDown={(event) => {
           dragging.current = true;
           const stage = stageRef.current;
@@ -223,21 +223,23 @@ export function FilmCoverflow() {
         {films.map((film, index) => {
           const delta = signedOffset(index, active, count);
           const distance = Math.abs(delta);
-          if (distance > 4.2) return null;
-          const width = film.portrait ? "min(28vw, 168px)" : "min(46vw, 420px)";
+          if (distance > 2.35) return null;
+          const width = film.portrait ? "min(22vw, 150px)" : "min(40vw, 460px)";
           const playing = distance < 0.42;
+          const scale = (distance < 0.45 ? 1.06 : 1) - Math.min(distance, 2) * 0.1;
           return (
             <article
               key={film.id}
-              className="absolute left-1/2 top-1/2 overflow-hidden rounded-[1.15rem] bg-black shadow-[0_28px_70px_rgb(0_0_0/50%)] ring-1 ring-white/15"
+              className="absolute left-1/2 top-[46%] overflow-hidden rounded-[1.15rem] bg-black shadow-[0_28px_70px_rgb(0_0_0/50%)] ring-1 ring-white/15"
               style={{
                 width,
                 aspectRatio: film.portrait ? "9 / 16" : "16 / 9",
-                transform: `translate(-50%, -50%) translateX(${delta * 250}px) translateZ(${-distance * 170}px) rotateY(${delta * -38}deg) scale(${1 - Math.min(distance, 2.4) * 0.07})`,
-                filter: distance < 0.7 ? "none" : `blur(${Math.min(5, (distance - 0.7) * 1.5)}px)`,
-                opacity: distance > 3.4 ? 0 : 1,
+                transform: `translate(-50%, -50%) translateX(${delta * 340}px) translateZ(${-distance * 80}px) rotateY(${delta * -22}deg) scale(${scale})`,
+                filter: distance < 1.15 ? "none" : `blur(${Math.min(2, (distance - 1.15) * 1.4)}px)`,
+                opacity: distance > 1.85 ? Math.max(0, 1 - (distance - 1.85) * 2) : 1,
                 zIndex: 40 - Math.round(distance * 8),
                 pointerEvents: playing ? "auto" : "none",
+                WebkitBoxReflect: "below 14px linear-gradient(transparent 55%, rgb(0 0 0 / 42%))",
               }}
             >
               {playing ? (

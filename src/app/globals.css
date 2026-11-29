@@ -300,7 +300,8 @@
 }
 
 .coverflow-stage {
-  perspective: 1400px;
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
 }
 
 .film-frame {
