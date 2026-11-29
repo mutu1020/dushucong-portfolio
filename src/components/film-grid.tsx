@@ -79,9 +79,9 @@ export function FilmGrid() {
   return (
     <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {films.map((film) => (
-        <li key={film.id} className="rounded-2xl border border-white/10 bg-[#111113] p-3">
+        <li key={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
           <figure>
-            <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#0B0B0C]">
+            <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#F7F5F1]">
               <video
                 className="h-full w-full object-contain"
                 controls
@@ -92,7 +92,7 @@ export function FilmGrid() {
                 aria-label={film.title}
               />
             </div>
-            <figcaption className="mt-3 text-sm text-[#F2EFE9]">{film.title}</figcaption>
+            <figcaption className="mt-3 text-sm text-[#1C1B19]">{film.title}</figcaption>
           </figure>
         </li>
       ))}

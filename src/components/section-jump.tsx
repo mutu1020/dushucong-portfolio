@@ -9,6 +9,6 @@ export function SectionJump({ hash }: { hash: string }) {
   }, [hash]);
 
   return (
-    <p className="px-6 py-24 font-mono text-xs tracking-[0.2em] text-[#f6eddf]/60">正在回到作品集…</p>
+    <p className="px-6 py-24 font-mono text-xs tracking-[0.2em] text-[#6E6A64]">正在回到作品集…</p>
   );
 }

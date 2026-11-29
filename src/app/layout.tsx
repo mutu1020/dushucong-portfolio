@@ -40,11 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className={`dark ${geist.variable} ${mono.variable}`}>
+    <html lang="zh-CN" className={`${geist.variable} ${mono.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: fontFaces }} />
       </head>
-      <body className="min-h-screen bg-[#0B0B0C] text-[#F2EFE9] antialiased">
+      <body className="min-h-screen bg-[#F2EFE9] text-[#1C1B19] antialiased">
         <div className="grain" aria-hidden />
         {children}
       </body>

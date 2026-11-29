@@ -50,24 +50,24 @@
 }
 
 :root {
-  --background: #050913;
-  --foreground: #f6eddf;
-  --card: #0c1220;
-  --card-foreground: #f6eddf;
-  --popover: #0c1220;
-  --popover-foreground: #f6eddf;
-  --primary: #e5ca7e;
-  --primary-foreground: #1a1408;
-  --secondary: #1b1d22;
-  --secondary-foreground: #f4f4f1;
-  --muted: #17191e;
-  --muted-foreground: #a7a8a4;
-  --accent: #23262c;
-  --accent-foreground: #f4f4f1;
+  --background: #F2EFE9;
+  --foreground: #1C1B19;
+  --card: #FFFFFF;
+  --card-foreground: #1C1B19;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1B19;
+  --primary: #C9B896;
+  --primary-foreground: #1C1B19;
+  --secondary: #F7F5F1;
+  --secondary-foreground: #1C1B19;
+  --muted: #F7F5F1;
+  --muted-foreground: #6E6A64;
+  --accent: #F7F5F1;
+  --accent-foreground: #1C1B19;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 255 255 / 14%);
-  --input: rgb(255 255 255 / 16%);
-  --ring: #e5ca7e;
+  --border: rgb(28 27 25 / 12%);
+  --input: rgb(28 27 25 / 16%);
+  --ring: #C9B896;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -85,24 +85,24 @@
 }
 
 .dark {
-  --background: #050913;
-  --foreground: #f6eddf;
-  --card: #0c1220;
-  --card-foreground: #f6eddf;
-  --popover: #0c1220;
-  --popover-foreground: #f6eddf;
-  --primary: #e5ca7e;
-  --primary-foreground: #1a1408;
-  --secondary: #1b1d22;
-  --secondary-foreground: #f4f4f1;
-  --muted: #17191e;
-  --muted-foreground: #a7a8a4;
-  --accent: #23262c;
-  --accent-foreground: #f4f4f1;
+  --background: #F2EFE9;
+  --foreground: #1C1B19;
+  --card: #FFFFFF;
+  --card-foreground: #1C1B19;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1B19;
+  --primary: #C9B896;
+  --primary-foreground: #1C1B19;
+  --secondary: #F7F5F1;
+  --secondary-foreground: #1C1B19;
+  --muted: #F7F5F1;
+  --muted-foreground: #6E6A64;
+  --accent: #F7F5F1;
+  --accent-foreground: #1C1B19;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 255 255 / 14%);
-  --input: rgb(255 255 255 / 16%);
-  --ring: #e5ca7e;
+  --border: rgb(28 27 25 / 12%);
+  --input: rgb(28 27 25 / 16%);
+  --ring: #C9B896;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -124,8 +124,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-color: #0B0B0C;
-    color: #F2EFE9;
+    background-color: #F2EFE9;
+    color: #1C1B19;
   }
   html {
     @apply font-sans;
@@ -154,7 +154,7 @@
 }
 
 .vignette {
-  background: radial-gradient(ellipse at center, transparent 35%, rgb(5 9 19 / 72%) 100%);
+  background: radial-gradient(ellipse at center, transparent 35%, rgb(28 27 25 / 8%) 100%);
 }
 
 .paper-grid {
@@ -293,7 +293,7 @@
 }
 
 .explore-link:hover .explore-orb {
-  border-color: #e5ca7e;
+  border-color: #C9B896;
   background: rgb(229 202 126 / 16%);
   transform: translateY(3px);
 }
@@ -314,7 +314,7 @@
 }
 
 .film-glow {
-  background: radial-gradient(circle at 50% 40%, rgb(229 202 126 / 0%), transparent 55%);
+  background: radial-gradient(circle at 50% 40%, rgb(201 184 150 / 0%), transparent 55%);
   opacity: 0;
   transition: opacity 0.7s ease;
 }
@@ -334,7 +334,7 @@
 
 .group:hover .film-glow {
   opacity: 1;
-  background: radial-gradient(circle at 50% 42%, rgb(229 202 126 / 22%), transparent 46%);
+  background: radial-gradient(circle at 50% 42%, rgb(201 184 150 / 22%), transparent 46%);
 }
 
 .play-orb {

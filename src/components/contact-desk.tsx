@@ -9,7 +9,7 @@ import { talkTopics, type TalkTopic } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "h-11 rounded-none border-0 border-b border-white/25 bg-transparent px-0 text-base text-[#F2EFE9] shadow-none placeholder:text-[#F2EFE9]/40 focus-visible:border-[#C9B896] focus-visible:ring-0 md:text-sm dark:border-white/25 dark:bg-transparent";
+  "h-11 rounded-none border-0 border-b border-black/15 bg-transparent px-0 text-base text-[#1C1B19] shadow-none placeholder:text-[#6E6A64] focus-visible:border-[#C9B896] focus-visible:ring-0 md:text-sm dark:border-black/15 dark:bg-transparent";
 
 export function ContactDesk({ hasQr }: { hasQr: boolean }) {
   const [topic, setTopic] = useState<TalkTopic | null>("工作机会");
@@ -47,10 +47,10 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
       <div>
-        <p className="font-mono text-[11px] tracking-[0.28em] text-[#C9B896]">CONTACT</p>
-        <h2 className="mt-4 text-3xl leading-tight text-[#F2EFE9] sm:text-4xl">扫码，加个微信。</h2>
-        <p className="mt-4 text-sm leading-7 text-[#F2EFE9]/70">关于 AI、内容和新的可能。</p>
-        <p className="mt-6 text-xs leading-6 text-[#F2EFE9]/45">
+        <p className="font-mono text-[11px] tracking-[0.28em] text-[#7A6244]">CONTACT</p>
+        <h2 className="mt-4 text-3xl leading-tight text-[#1C1B19] sm:text-4xl">扫码，加个微信。</h2>
+        <p className="mt-4 text-sm leading-7 text-[#3F3D39]">关于 AI、内容和新的可能。</p>
+        <p className="mt-6 text-xs leading-6 text-[#6E6A64]">
           填写的内容仅留在当前页面，可以复制后通过微信发给我。
         </p>
         <div className="mt-8">
@@ -60,12 +60,12 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
               <img src={assetUrl("/wechat-qr.png")} alt="杜书从的微信二维码" width={220} height={220} className="size-44" />
             </a>
           ) : (
-            <div className="grid size-36 place-items-center bg-[#F2EFE9] p-3 text-center text-[11px] leading-5 text-[#1c1914]">
+            <div className="grid size-36 place-items-center border border-black/10 bg-white p-3 text-center text-[11px] leading-5 text-[#3F3D39]">
               微信二维码还没放进站点。这里留空，避免加错人。
             </div>
           )}
           {hasQr ? (
-            <a href={assetUrl("/wechat-qr.png")} download className="mt-3 block font-mono text-[11px] tracking-[0.14em] text-[#C9B896]">
+            <a href={assetUrl("/wechat-qr.png")} download className="mt-3 block font-mono text-[11px] tracking-[0.14em] text-[#7A6244]">
               保存二维码
             </a>
           ) : null}
@@ -78,8 +78,8 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
           void copy();
         }}
       >
-        <p className="font-serif text-sm italic text-[#F2EFE9]/70">Hello, let&apos;s talk.</p>
-        <p className="mt-3 text-lg text-[#F2EFE9]">你想聊些什么？</p>
+        <p className="font-serif text-sm italic text-[#3F3D39]">Hello, let&apos;s talk.</p>
+        <p className="mt-3 text-lg text-[#1C1B19]">你想聊些什么？</p>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="想聊的方向">
           {talkTopics.map((item) => {
             const on = topic === item;
@@ -93,7 +93,7 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
                   "h-8 border px-3 text-xs transition",
                   on
                     ? "border-[#C9B896] bg-[#C9B896] text-[#1a1408]"
-                    : "border-white/20 text-[#F2EFE9]/75 hover:border-[#C9B896]/70",
+                    : "border-black/15 text-[#3F3D39] hover:border-[#C9B896]/70",
                 )}
               >
                 {item}
@@ -102,7 +102,7 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
           })}
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <label className="grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#F2EFE9]/50">
+          <label className="grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#6E6A64]">
             你的称呼
             <Input
               value={name}
@@ -112,7 +112,7 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
               className={fieldClass}
             />
           </label>
-          <label className="grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#F2EFE9]/50">
+          <label className="grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#6E6A64]">
             公司 / 项目
             <Input
               value={from}
@@ -123,24 +123,24 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
             />
           </label>
         </div>
-        <label className="mt-6 grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#F2EFE9]/50">
+        <label className="mt-6 grid gap-2 font-mono text-[10px] tracking-[0.16em] text-[#6E6A64]">
           想聊的内容
           <Textarea
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="简单说说岗位、项目，或者你的想法。"
-            className="min-h-24 rounded-none border-0 border-b border-white/25 bg-transparent px-0 text-sm text-[#F2EFE9] shadow-none placeholder:text-[#F2EFE9]/40 focus-visible:border-[#C9B896] focus-visible:ring-0 dark:bg-transparent"
+            className="min-h-24 rounded-none border-0 border-b border-black/15 bg-transparent px-0 text-sm text-[#1C1B19] shadow-none placeholder:text-[#6E6A64] focus-visible:border-[#C9B896] focus-visible:ring-0 dark:bg-transparent"
           />
         </label>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button type="submit" disabled={!ready} className="h-10 rounded-md px-4">
             微信聊聊
           </Button>
-          <Button type="button" variant="ghost" disabled={!ready} className="text-[#F2EFE9]/70" onClick={() => void copy()}>
+          <Button type="button" variant="ghost" disabled={!ready} className="text-[#3F3D39]" onClick={() => void copy()}>
             复制沟通内容
           </Button>
         </div>
-        <p className="mt-3 text-xs text-[#F2EFE9]/45" aria-live="polite">
+        <p className="mt-3 text-xs text-[#6E6A64]" aria-live="polite">
           {status === "copied"
             ? "已复制。打开微信，粘贴发给杜书从。"
             : status === "failed"
@@ -155,7 +155,7 @@ export function ContactDesk({ hasQr }: { hasQr: boolean }) {
             value={draft}
             rows={5}
             aria-label="待复制的沟通内容"
-            className="mt-3 w-full border border-white/15 bg-black/30 p-3 text-sm text-[#F2EFE9]"
+            className="mt-3 w-full border border-black/10 bg-white p-3 text-sm text-[#1C1B19]"
             onFocus={(event) => event.currentTarget.select()}
           />
         ) : null}

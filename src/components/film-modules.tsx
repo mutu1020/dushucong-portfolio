@@ -42,7 +42,7 @@ export function FilmModule({
   const card = (
     <>
       <article
-        className={`film-frame relative overflow-hidden rounded-[1.35rem] ring-1 ring-white/10 ${frameShape[shape]} ${still ? "bg-[#10141c]" : scenes[work.slug] ?? "bg-[#10141c]"}`}
+        className={`film-frame relative overflow-hidden rounded-[1.35rem] ring-1 ring-black/10 ${frameShape[shape]} ${still ? "bg-[#F7F5F1]" : scenes[work.slug] ?? "bg-[#F7F5F1]"}`}
       >
         {still ? (
           <div className="film-still-wrap absolute inset-0">
@@ -56,16 +56,16 @@ export function FilmModule({
         ) : null}
         <div className="film-glow pointer-events-none absolute inset-0" />
         <div className="vignette absolute inset-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(5_9_19/82%),rgb(5_9_19/25%)_42%,transparent_68%)]" />
-        <p className="absolute left-5 top-5 font-mono text-[11px] tracking-[0.22em] text-[#e5ca7e] sm:left-8 sm:top-7">
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(242_239_233/88%),rgb(242_239_233/20%)_42%,transparent_68%)]" />
+        <p className="absolute left-5 top-5 font-mono text-[11px] tracking-[0.22em] text-[#8C7352] sm:left-8 sm:top-7">
           {work.index}
-          <span className="mx-2 text-[#f6eddf]/35">/</span>
+          <span className="mx-2 text-[#6E6A64]">/</span>
           {work.code ?? work.filedAs}
-          <span className="mx-2 text-[#f6eddf]/35">/</span>
+          <span className="mx-2 text-[#6E6A64]">/</span>
           {work.category}
         </p>
         {work.cardEn && !still ? (
-          <p className="pointer-events-none absolute right-5 top-1/2 hidden max-w-[46%] -translate-y-1/2 text-right text-[clamp(1.6rem,3vw,3.2rem)] font-black leading-[0.86] tracking-[-0.05em] text-white/12 sm:block">
+          <p className="pointer-events-none absolute right-5 top-1/2 hidden max-w-[46%] -translate-y-1/2 text-right text-[clamp(1.6rem,3vw,3.2rem)] font-black leading-[0.86] tracking-[-0.05em] text-[#1C1B19]/10 sm:block">
             {work.cardEn.split("\n").map((line) => (
               <span key={line} className="block">
                 {line}
@@ -74,24 +74,24 @@ export function FilmModule({
           </p>
         ) : null}
         {work.play ? (
-          <span className="play-orb pointer-events-none absolute left-1/2 top-[46%] z-10 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/80 bg-black/45 text-2xl text-white">
+          <span className="play-orb pointer-events-none absolute left-1/2 top-[46%] z-10 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-black/20 bg-white/80 text-2xl text-[#1C1B19]">
             ▶
           </span>
         ) : null}
         <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">
-          <h3 className="font-drama text-[clamp(1.45rem,2.4vw,2.45rem)] leading-none text-[#f6eddf]">{work.title}</h3>
-          {work.play ? <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-[#e5ca7e]">观看成片</p> : null}
-          {work.note ? <p className="mt-3 max-w-xl text-sm leading-7 text-[#f6eddf]/78">{work.note}</p> : null}
-          {work.role ? <p className="mt-3 max-w-xl text-sm leading-7 text-[#f6eddf]/78">{work.role}</p> : null}
+          <h3 className="font-drama text-[clamp(1.45rem,2.4vw,2.45rem)] leading-none text-[#1C1B19]">{work.title}</h3>
+          {work.play ? <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-[#8C7352]">观看成片</p> : null}
+          {work.note ? <p className="mt-3 max-w-xl text-sm leading-7 text-[#1C1B19]/78">{work.note}</p> : null}
+          {work.role ? <p className="mt-3 max-w-xl text-sm leading-7 text-[#1C1B19]/78">{work.role}</p> : null}
           {work.cardEn && !work.role ? (
-            <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-[#d8bf79]">
+            <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-[#8C7352]">
               {work.cardEn.replaceAll("\n", " ")}
             </p>
           ) : null}
           {work.metric ? (
-            <div className="mt-5 inline-flex min-w-40 flex-col rounded-2xl border border-white/15 bg-[#050913]/55 px-4 py-3 backdrop-blur-md">
-              <span className="text-3xl tracking-tight text-[#f6eddf]">{work.metric.value}</span>
-              <span className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#e5ca7e]">{work.metric.label}</span>
+            <div className="mt-5 inline-flex min-w-40 flex-col rounded-2xl border border-black/10 bg-white px-4 py-3 backdrop-blur-md">
+              <span className="text-3xl tracking-tight text-[#1C1B19]">{work.metric.value}</span>
+              <span className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#8C7352]">{work.metric.label}</span>
             </div>
           ) : null}
         </div>

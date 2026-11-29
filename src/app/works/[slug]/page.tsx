@@ -9,11 +9,11 @@ import { resolveFigure, resolveFigures } from "@/lib/stills";
 type Params = { slug: string };
 
 const scenes: Record<string, string> = {
-  "ai-custom-emoji": "bg-[radial-gradient(ellipse_at_25%_20%,#9a7344_0%,#2a1c12_42%,#050913_78%)]",
-  "libtv-ai-portrait": "bg-[radial-gradient(ellipse_at_70%_15%,#7d8b9c_0%,#1c2836_46%,#050913_80%)]",
-  "duxinshu-storyboard": "bg-[radial-gradient(ellipse_at_30%_70%,#4d5a40_0%,#14180f_48%,#050913_82%)]",
-  "find-the-next-story": "bg-[radial-gradient(ellipse_at_80%_30%,#5a4e3c_0%,#1a1612_50%,#050913_84%)]",
-  "a-system-for-ideas": "bg-[radial-gradient(ellipse_at_50%_0%,#465066_0%,#12161e_52%,#050913_86%)]",
+  "ai-custom-emoji": "bg-[#F7F5F1]",
+  "libtv-ai-portrait": "bg-[#F7F5F1]",
+  "duxinshu-storyboard": "bg-[#F7F5F1]",
+  "find-the-next-story": "bg-[#F7F5F1]",
+  "a-system-for-ideas": "bg-[#F7F5F1]",
 };
 
 export const dynamicParams = false;
@@ -54,9 +54,9 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   );
 
   return (
-    <article className="bg-[#050913]">
+    <article className="bg-[#F2EFE9] text-[#1C1B19]">
       <header className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <Link href="/#works" className="font-mono text-[11px] tracking-[0.18em] text-[#f6eddf]/80">
+        <Link href="/#works" className="font-mono text-[11px] tracking-[0.18em] text-[#3F3D39]">
           ← 杜书从
         </Link>
         <ol className="flex flex-wrap gap-3">
@@ -65,25 +65,25 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
               <Link
                 href={`/works/${item.slug}`}
                 aria-current={item.slug === work.slug ? "page" : undefined}
-                className={item.slug === work.slug ? "font-mono text-[11px] text-[#e5ca7e]" : "font-mono text-[11px] text-[#f6eddf]/35"}
+                className={item.slug === work.slug ? "font-mono text-[11px] text-[#8C7352]" : "font-mono text-[11px] text-[#6E6A64]"}
               >
                 {item.index}
               </Link>
             </li>
           ))}
         </ol>
-        <p className="font-mono text-[11px] tracking-[0.18em] text-[#e5ca7e]">{work.code ?? work.index}</p>
+        <p className="font-mono text-[11px] tracking-[0.18em] text-[#8C7352]">{work.code ?? work.index}</p>
       </header>
       {isAssetLibrary ? (
         <div className="mx-auto max-w-6xl px-4 pb-4 pt-2 sm:px-6">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#e5ca7e]">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#f6eddf] sm:text-5xl">{work.title}</h1>
-          {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#f6eddf]/80">{work.note}</p> : null}
+          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
+          {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#3F3D39]">{work.note}</p> : null}
           <div className="mt-10 grid grid-cols-1 items-start gap-x-5 gap-y-8 md:grid-cols-12">
             {assetLibraryImages.map((file, index) => (
-              <figure key={file} className={`overflow-hidden rounded-[1.35rem] bg-[#10141c] ring-1 ring-white/10 ${assetSpans[index] ?? "md:col-span-6"}`}>
+              <figure key={file} className={`overflow-hidden rounded-[1.35rem] bg-[#F7F5F1] ring-1 ring-black/10 ${assetSpans[index] ?? "md:col-span-6"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetUrl(file)}
@@ -94,20 +94,10 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             ))}
           </div>
         </div>
-      ) : (
+      ) : hasFilm ? null : (
       <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 pb-8 pt-2 sm:px-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-        {hasFilm ? (
-          <video
-            className="mx-auto h-auto max-h-[68vh] w-auto max-w-full rounded-[1.5rem] bg-black shadow-[0_24px_70px_rgb(0_0_0/45%)] ring-1 ring-white/20"
-            aria-label={work.title}
-            controls
-            playsInline
-            preload="metadata"
-            poster={assetUrl("/works/emoji-banana-pro-poster.jpg")}
-            src={assetUrl("/works/emoji-banana-pro.mp4")}
-          />
-        ) : cover ? (
-          <figure className={`overflow-hidden rounded-[1.5rem] ring-1 ring-white/10 ${scenes[work.slug] ?? "bg-[#10141c]"}`}>
+        {cover ? (
+          <figure className={`overflow-hidden rounded-[1.5rem] ring-1 ring-black/10 ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={cover}
@@ -116,22 +106,22 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             />
           </figure>
         ) : (
-          <div className={`min-h-48 rounded-[1.5rem] ${scenes[work.slug] ?? "bg-[#10141c]"}`} />
+          <div className={`min-h-48 rounded-[1.5rem] ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`} />
         )}
         <div className="lg:mb-6">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-[#e5ca7e]">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#f6eddf] sm:text-5xl">{work.title}</h1>
+          <h1 className="font-drama mt-4 max-w-xl text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
           {work.cardEn ? (
-            <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#d8bf79]">{work.cardEn.replaceAll("\n", " ")}</p>
+            <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#8C7352]">{work.cardEn.replaceAll("\n", " ")}</p>
           ) : null}
-          {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#f6eddf]/80">{work.note}</p> : null}
-          {work.role ? <p className="mt-6 max-w-xl text-base leading-8 text-[#f6eddf]/80">{work.role}</p> : null}
+          {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#3F3D39]">{work.note}</p> : null}
+          {work.role ? <p className="mt-6 max-w-xl text-base leading-8 text-[#3F3D39]">{work.role}</p> : null}
           {work.metric ? (
-            <div className="mt-8 inline-flex w-fit flex-col rounded-2xl border border-white/15 bg-[#050913]/55 px-5 py-4 backdrop-blur-md">
+            <div className="mt-8 inline-flex w-fit flex-col rounded-2xl border border-black/10 bg-white px-5 py-4">
               <span className="text-5xl tracking-tight">{work.metric.value}</span>
-              <span className="mt-2 font-mono text-[10px] tracking-[0.16em] text-[#e5ca7e]">{work.metric.label}</span>
+              <span className="mt-2 font-mono text-[10px] tracking-[0.16em] text-[#8C7352]">{work.metric.label}</span>
             </div>
           ) : null}
         </div>
@@ -140,7 +130,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
 
       {hasFilm ? (
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <FlagshipCase linked={false} />
+          <FlagshipCase linked={false} heading="h1" />
         </div>
       ) : null}
       {work.slug === "find-the-next-story" ? (
@@ -152,17 +142,17 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
       {!isAssetLibrary && (frames.length > 0 || extra.length > 0) ? (
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6">
           {frames.map((shot) => (
-            <figure key={shot.code} className="overflow-hidden rounded-[1.35rem] ring-1 ring-white/10">
+            <figure key={shot.code} className="overflow-hidden rounded-[1.35rem] ring-1 ring-black/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={shot.src} alt={shot.label} className="w-full bg-[#10141c]" />
-              <figcaption className="flex flex-wrap items-baseline justify-between gap-3 bg-[#0c1220] px-5 py-4 text-sm">
-                <span className="font-mono text-[11px] text-[#e5ca7e]">{shot.code}</span>
-                <span className="text-[#f6eddf]/75">{shot.label}</span>
+              <img src={shot.src} alt={shot.label} className="w-full bg-[#F7F5F1]" />
+              <figcaption className="flex flex-wrap items-baseline justify-between gap-3 bg-[#FFFFFF] px-5 py-4 text-sm">
+                <span className="font-mono text-[11px] text-[#8C7352]">{shot.code}</span>
+                <span className="text-[#3F3D39]">{shot.label}</span>
               </figcaption>
             </figure>
           ))}
           {extra.map((src) => (
-            <figure key={src} className="overflow-hidden rounded-[1.35rem] ring-1 ring-white/10">
+            <figure key={src} className="overflow-hidden rounded-[1.35rem] ring-1 ring-black/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" className="w-full" />
             </figure>
@@ -171,8 +161,8 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
       ) : null}
 
       <div className="px-5 pb-16 sm:px-10">
-        <Link href={`/works/${next.slug}`} className="inline-flex items-baseline gap-4 text-[#f6eddf]">
-          <span className="font-mono text-[10px] tracking-[0.22em] text-[#e5ca7e]">NEXT</span>
+        <Link href={`/works/${next.slug}`} className="inline-flex items-baseline gap-4 text-[#1C1B19]">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-[#8C7352]">NEXT</span>
           <span className="font-drama text-2xl">{next.title}</span>
         </Link>
       </div>
