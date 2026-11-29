@@ -67,9 +67,11 @@ export default function HomePage() {
         <ul className="mt-3 grid grid-cols-2 items-start gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-4">
           {panels.map((panel) => {
             const card = (
-              <figure className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={panel.image} alt="" className="aspect-video w-full rounded-xl bg-[#F7F5F1] object-cover" />
+              <figure className="rounded-2xl border border-black/10 bg-white p-3">
+                <div className="aspect-video overflow-hidden rounded-xl bg-[#F7F5F1]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={panel.image} alt="" className="h-full w-full object-cover" />
+                </div>
                 <figcaption className="mt-3 text-sm text-[#1C1B19]">{panel.title}</figcaption>
               </figure>
             );
@@ -87,21 +89,19 @@ export default function HomePage() {
               </li>
             );
           })}
-          <li>
-            <a
-              href={textPortfolioModule.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-full flex-col justify-between rounded-2xl border border-black/10 bg-white p-5"
-            >
-              <div>
-                <h3 className="text-lg text-[#1C1B19]">{textPortfolioModule.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#3F3D39]">{textPortfolioModule.note}</p>
-              </div>
-              <p className="mt-6 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">打开</p>
-            </a>
-          </li>
         </ul>
+        <a
+          href={textPortfolioModule.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-black/10 bg-white px-5 py-4"
+        >
+          <span>
+            <span className="text-lg text-[#1C1B19]">{textPortfolioModule.title}</span>
+            <span className="mt-1 block text-sm leading-6 text-[#3F3D39]">{textPortfolioModule.note}</span>
+          </span>
+          <span className="shrink-0 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">打开</span>
+        </a>
 
         <div className="mt-8 sm:mt-12">
           <div className="flex items-end justify-between gap-4">

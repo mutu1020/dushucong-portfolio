@@ -125,18 +125,18 @@ export function FlagshipCase({
 
       <div className="mt-12 grid items-start gap-6 border-t border-black/10 pt-8 lg:grid-cols-[auto_minmax(0,1fr)]">
         <ul className="flex items-start gap-3">
-          <li className="w-24 sm:w-28">
+          <li className="w-28 sm:w-40 lg:w-52">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
             <p className="mt-2 text-xs leading-5 text-[#3F3D39]">
               片上标题「<Mark>把经验变成AI可执行的系统</Mark>」「<Mark>能力决定了AI能做多快</Mark>」。
             </p>
           </li>
-          <li className="w-16 sm:w-20">
+          <li className="w-20 sm:w-28 lg:w-36">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetUrl("/works/case/04-douyin-newyear-wallpaper.jpg")} alt="今天要避雷的是" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
           </li>
-          <li className="w-16 sm:w-20">
+          <li className="w-20 sm:w-28 lg:w-36">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetUrl("/works/case/03-douyin-ai-batch-images.jpg")} alt="我拍的 / AI改的" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
           </li>
