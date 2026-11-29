@@ -88,25 +88,25 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
                 <img
                   src={assetUrl(file)}
                   alt=""
-                  className={`w-full object-contain ${index === 0 ? "max-h-[72vh]" : "max-h-[52vh]"}`}
+                  className={`w-full object-contain ${index === 0 ? "max-h-[420px]" : "max-h-[320px]"}`}
                 />
               </figure>
             ))}
           </div>
         </div>
       ) : hasFilm ? null : (
-      <div className="mx-auto grid max-w-6xl items-end gap-8 px-4 pb-8 pt-2 sm:px-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 pb-8 pt-2 sm:px-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)]">
         {cover ? (
-          <figure className={`overflow-hidden rounded-[1.5rem] ring-1 ring-black/10 ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`}>
+          <figure className={`overflow-hidden rounded-[1.25rem] ring-1 ring-black/10 ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={cover}
               alt=""
-              className={`max-h-[68vh] w-full ${work.fit === "contain" ? "object-contain" : "object-cover"}`}
+              className="max-h-[420px] w-full object-contain"
             />
           </figure>
         ) : (
-          <div className={`min-h-48 rounded-[1.5rem] ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`} />
+          <div className={`min-h-48 max-h-[420px] rounded-[1.25rem] ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`} />
         )}
         <div className="lg:mb-6">
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
@@ -130,7 +130,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
 
       {hasFilm ? (
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <FlagshipCase linked={false} heading="h1" />
+          <FlagshipCase linked={false} heading="h1" showFilm />
         </div>
       ) : null}
       {work.slug === "find-the-next-story" ? (
@@ -142,19 +142,20 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
       {!isAssetLibrary && (frames.length > 0 || extra.length > 0) ? (
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6">
           {frames.map((shot) => (
-            <figure key={shot.code} className="overflow-hidden rounded-[1.35rem] ring-1 ring-black/10">
+            <figure key={shot.code} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={shot.src} alt={shot.label} className="w-full bg-[#F7F5F1]" />
-              <figcaption className="flex flex-wrap items-baseline justify-between gap-3 bg-[#FFFFFF] px-5 py-4 text-sm">
-                <span className="font-mono text-[11px] text-[#8C7352]">{shot.code}</span>
-                <span className="text-[#3F3D39]">{shot.label}</span>
+              <img src={shot.src} alt={shot.label} className="max-h-[360px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
+              <figcaption className="text-sm leading-7 text-[#3F3D39]">
+                <span className="mr-3 font-mono text-[11px] text-[#8C7352]">{shot.code}</span>
+                {shot.label}
               </figcaption>
             </figure>
           ))}
           {extra.map((src) => (
-            <figure key={src} className="overflow-hidden rounded-[1.35rem] ring-1 ring-black/10">
+            <figure key={src} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="w-full" />
+              <img src={src} alt="" className="max-h-[360px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10" />
+              <figcaption className="text-sm leading-7 text-[#3F3D39]">{work.filedAs}</figcaption>
             </figure>
           ))}
         </div>

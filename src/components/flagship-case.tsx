@@ -23,12 +23,17 @@ const beats = [
   { index: "03", title: "结尾", body: "引发互动，打包评论拿走。" },
 ];
 
+const pair = "grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10";
+const frame = "w-full rounded-[1.25rem] bg-white object-contain object-left ring-1 ring-black/10";
+
 export function FlagshipCase({
   linked = true,
   heading = "h2",
+  showFilm = false,
 }: {
   linked?: boolean;
   heading?: "h1" | "h2";
+  showFilm?: boolean;
 }) {
   const Title = heading;
 
@@ -42,33 +47,35 @@ export function FlagshipCase({
         </Title>
       </header>
 
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.28fr)] lg:gap-12">
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetUrl("/works/case/05-douyin-nanobanana-emoji.jpg")}
             alt="NanoBanana 定制表情包"
-            className="w-full rounded-[1.35rem] bg-white object-contain ring-1 ring-black/10"
+            className="max-h-[460px] w-full rounded-[1.25rem] bg-white object-contain ring-1 ring-black/10"
           />
-          <figcaption className="mt-3 text-sm leading-6 text-[#3F3D39]">
-            视频封面
-            <span className="mt-1 block text-[#5C5954]">
-              「AI定制表情包？3步拆解，终极教程！」 / 「NanoBanana 定制表情包」
-            </span>
-          </figcaption>
-          <video
-            className="mt-4 w-full rounded-[1.35rem] bg-[#F7F5F1] object-contain ring-1 ring-black/10"
-            aria-label="AI 定制表情包"
-            controls
-            playsInline
-            preload="metadata"
-            poster={assetUrl("/works/emoji-banana-pro-poster.jpg")}
-            src={assetUrl("/works/emoji-banana-pro.mp4")}
-          />
+          <figcaption className="mt-3 text-sm leading-6 text-[#3F3D39]">视频封面</figcaption>
+          {showFilm ? (
+            <video
+              className="mt-4 max-h-[360px] w-full rounded-[1.25rem] bg-[#F7F5F1] object-contain ring-1 ring-black/10"
+              aria-label="AI 定制表情包"
+              controls
+              playsInline
+              preload="metadata"
+              poster={assetUrl("/works/emoji-banana-pro-poster.jpg")}
+              src={assetUrl("/works/emoji-banana-pro.mp4")}
+            />
+          ) : null}
         </figure>
 
         <div>
-          <p className="text-sm text-[#5C5954]">AI定制表情包教程 · @彬彬AI说</p>
+          <p className="text-sm text-[#5C5954]">
+            AI定制表情包教程 · @彬彬AI说
+            <span className="mt-1 block">
+              「AI定制表情包？3步拆解，终极教程！」 / 「NanoBanana 定制表情包」
+            </span>
+          </p>
           <p className="mt-4 text-xl leading-9 text-[#1C1B19] sm:text-2xl sm:leading-10">
             在这个热点出现的时候，借助 NanoBanana，把这个工具拆解成普通人也能照着做的流程，让观众愿意跟着操作、收藏。
           </p>
@@ -114,51 +121,39 @@ export function FlagshipCase({
         </div>
       </div>
 
-      <div className="mt-12 border-t border-black/10 pt-8">
-        <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">复用</p>
-        <p className="mt-3 text-base text-[#1C1B19]">同一个结构反复用，证明可行性。</p>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#3F3D39]">
-          重复的钩子是「今天要避雷的是」，后面接一组 AI 副业选题。
-        </p>
-        <figure className="mt-6">
+      <div className="mt-12 space-y-10 border-t border-black/10 pt-8">
+        <div className={pair}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={assetUrl("/works/case/02-production-monitor.jpg")}
+            src={assetUrl("/works/case/02-production-monitor.png")}
             alt=""
-            className="w-full rounded-[1.15rem] bg-white object-contain ring-1 ring-black/10"
+            className={`${frame} max-h-[280px]`}
           />
-          <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">
+          <p className="text-sm leading-7 text-[#3F3D39]">
             剪辑包装。片上标题是「把经验变成AI可执行的系统」和「能力决定了AI能做多快」，不是 NanoBanana 定制表情包成片。
-          </figcaption>
-        </figure>
-        <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <li>
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetUrl("/works/case/04-douyin-newyear-wallpaper.jpg")}
-                alt="第10集 | AI定制新年壁纸？邪修教程20秒拆解！"
-                className="w-full rounded-[1.15rem] bg-white object-contain ring-1 ring-black/10"
-              />
-              <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">
-                @彬彬AI说 · 01月07日 · 「第10集 | AI定制新年壁纸？邪修教程20秒拆解！」赞 9433、评论 276、收藏 8800、转发 1474。合集「挑战一年100个AI搞钱项目」。
-              </figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetUrl("/works/case/03-douyin-ai-batch-images.jpg")}
-                alt="我拍的 / AI改的 / 其实全部都是AI批量出图了"
-                className="w-full rounded-[1.15rem] bg-white object-contain ring-1 ring-black/10"
-              />
-              <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">
-                另一条已发布短片，不是同一套「避雷拆解」。@彬彬AI说 · 2025年12月22日 · 「我拍的 / AI改的 / 其实全部都是AI批量出图了」。赞 5573、评论 324、收藏 5139、转发 659。
-              </figcaption>
-            </figure>
-          </li>
-        </ul>
+          </p>
+        </div>
+        <div className={pair}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetUrl("/works/case/03-reuse-two-phones.png")}
+            alt="今天要避雷的是，以及我拍的 / AI改的"
+            className={`${frame} max-h-[240px]`}
+          />
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">复用</p>
+            <p className="mt-3 text-base text-[#1C1B19]">同一个结构反复用，证明可行性。</p>
+            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
+              重复的钩子是「今天要避雷的是」，后面接一组 AI 副业选题。
+            </p>
+            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
+              @彬彬AI说 · 01月07日 · 「第10集 | AI定制新年壁纸？邪修教程20秒拆解！」赞 9433、评论 276、收藏 8800、转发 1474。合集「挑战一年100个AI搞钱项目」。
+            </p>
+            <p className="mt-3 text-sm leading-7 text-[#3F3D39]">
+              另一条已发布短片，不是同一套「避雷拆解」。@彬彬AI说 · 2025年12月22日 · 「我拍的 / AI改的 / 其实全部都是AI批量出图了」。赞 5573、评论 324、收藏 5139、转发 659。
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -189,35 +184,32 @@ export function ResearchOverview({ linked = false }: { linked?: boolean }) {
           </li>
         ))}
       </ul>
-      <figure className="mt-6">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={assetUrl("/works/case/01-competitor-data-overview.png")}
-          alt="竞品达人视频数据全景"
-          className="w-full rounded-xl bg-white object-contain"
-        />
-      </figure>
-      <ul className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <li>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className="w-full rounded-xl bg-white object-contain" />
-            <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">博主 公与山河。页脚 18 条记录。</figcaption>
-          </figure>
+      <ul className="mt-8 space-y-8">
+        <li className={pair}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={assetUrl("/works/case/01-competitor-data-overview.png")}
+            alt="竞品达人视频数据全景"
+            className={`${frame} max-h-[240px]`}
+          />
+          <p className="text-sm leading-7 text-[#3F3D39]">竞品达人视频数据全景。</p>
         </li>
-        <li>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className="w-full rounded-xl bg-white object-contain" />
-            <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">博主 赛博马克。页脚 38 条记录。</figcaption>
-          </figure>
+        <li className={pair}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className={`${frame} max-h-[220px]`} />
+          <p className="text-sm leading-7 text-[#3F3D39]">博主 公与山河。页脚 18 条记录。</p>
         </li>
-        <li>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className="w-full rounded-xl bg-white object-contain" />
-            <figcaption className="mt-3 text-sm leading-7 text-[#3F3D39]">博主 科技侠来了。视图标签还可见数字游牧人Samuel、秋芝2046、阿粥AI小课堂、AI姜十一、公与山河、赛博马克。</figcaption>
-          </figure>
+        <li className={pair}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className={`${frame} max-h-[220px]`} />
+          <p className="text-sm leading-7 text-[#3F3D39]">博主 赛博马克。页脚 38 条记录。</p>
+        </li>
+        <li className={pair}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={`${frame} max-h-[220px]`} />
+          <p className="text-sm leading-7 text-[#3F3D39]">
+            博主 科技侠来了。视图标签还可见数字游牧人Samuel、秋芝2046、阿粥AI小课堂、AI姜十一、公与山河、赛博马克。
+          </p>
         </li>
       </ul>
       {linked ? (
