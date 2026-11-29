@@ -73,7 +73,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-black/10 pb-6">
           <div>
             <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">最近作品</p>
-            <h2 className="mt-3 text-3xl text-[#1C1B19] sm:text-4xl">精选作品与工作方法</h2>
+            <h2 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19] sm:text-5xl">精选作品与工作方法</h2>
           </div>
           <a
             href={textPortfolioModule.href}
@@ -99,7 +99,7 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#5C5954]">{work.filedAs}</p>
-                <h3 className="font-drama mt-3 text-3xl text-[#1C1B19]">{work.title}</h3>
+                <h3 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19]">{work.title}</h3>
                 {work.cardEn ? (
                   <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">{work.cardEn.replaceAll("\n", " ")}</p>
                 ) : null}

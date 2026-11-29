@@ -41,9 +41,8 @@ export function FlagshipCase({
     <div>
       <header className="border-b border-black/10 pb-5">
         <p className="font-mono text-[11px] tracking-[0.28em] text-[#7A6244]">DS-W001</p>
-        <Title className="font-drama mt-3 text-5xl leading-none tracking-tight sm:text-7xl">
-          <span className="text-[#1C1B19]">代表</span>
-          <span className="text-[#8C7352]">作品</span>
+        <Title className="font-display mt-3 text-[clamp(4.5rem,9vw,7.25rem)] leading-[0.9] tracking-tight">
+          <span className="text-[#1C1B19]">代表</span><span className="text-[#8C7352]">作品</span>
         </Title>
       </header>
 
@@ -76,13 +75,13 @@ export function FlagshipCase({
               「AI定制表情包？3步拆解，终极教程！」 / 「NanoBanana 定制表情包」
             </span>
           </p>
-          <p className="mt-4 text-xl leading-9 text-[#1C1B19] sm:text-2xl sm:leading-10">
+          <p className="font-drama mt-5 text-[1.65rem] font-medium leading-snug text-[#1C1B19] sm:text-[1.9rem]">
             在这个热点出现的时候，借助 NanoBanana，把这个工具拆解成普通人也能照着做的流程，让观众愿意跟着操作、收藏。
           </p>
           <ul className="mt-8 grid grid-cols-2 border-y border-black/10 sm:grid-cols-4">
             {metrics.map((item) => (
               <li key={item.label} className="border-black/10 px-4 py-5 first:pl-0 sm:border-l sm:first:border-l-0">
-                <p className="font-drama text-4xl leading-none tracking-tight text-[#1C1B19] sm:text-5xl">
+                <p className="font-display text-5xl leading-none tracking-tight text-[#1C1B19] sm:text-6xl">
                   {item.value}
                   {item.unit ? <span className="ml-1 align-baseline text-[0.55em]">{item.unit}</span> : null}
                 </p>
@@ -172,7 +171,7 @@ export function ResearchOverview({ linked = false }: { linked?: boolean }) {
   return (
     <div className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-5 sm:p-8">
       <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">选题与账号研究</p>
-      <h3 className="mt-3 text-2xl text-[#1C1B19]">竞品达人视频数据全景</h3>
+      <h3 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19] sm:text-5xl">竞品达人视频数据全景</h3>
       <p className="mt-4 max-w-3xl text-sm leading-7 text-[#3F3D39]">
         深度追踪头部科技类达人内容表现，从互动数据到内容标签，从人群画像到热评洞察，全方位呈现竞品内容生态的真实面貌。
       </p>
@@ -184,32 +183,26 @@ export function ResearchOverview({ linked = false }: { linked?: boolean }) {
           </li>
         ))}
       </ul>
-      <ul className="mt-8 space-y-8">
-        <li className={pair}>
+      <ul className="mt-8 space-y-6">
+        <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetUrl("/works/case/01-competitor-data-overview.png")}
             alt="竞品达人视频数据全景"
-            className={`${frame} max-h-[240px]`}
+            className={`${frame} max-h-[280px] max-w-[720px]`}
           />
-          <p className="text-sm leading-7 text-[#3F3D39]">竞品达人视频数据全景。</p>
         </li>
-        <li className={pair}>
+        <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className={`${frame} max-h-[220px]`} />
-          <p className="text-sm leading-7 text-[#3F3D39]">博主 公与山河。页脚 18 条记录。</p>
+          <img src={assetUrl("/works/research/01-gong-yu-shanhe.png")} alt="公与山河" className={`${frame} max-h-[260px] max-w-[720px]`} />
         </li>
-        <li className={pair}>
+        <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className={`${frame} max-h-[220px]`} />
-          <p className="text-sm leading-7 text-[#3F3D39]">博主 赛博马克。页脚 38 条记录。</p>
+          <img src={assetUrl("/works/research/02-saibo-make.png")} alt="赛博马克" className={`${frame} max-h-[260px] max-w-[720px]`} />
         </li>
-        <li className={pair}>
+        <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={`${frame} max-h-[220px]`} />
-          <p className="text-sm leading-7 text-[#3F3D39]">
-            博主 科技侠来了。视图标签还可见数字游牧人Samuel、秋芝2046、阿粥AI小课堂、AI姜十一、公与山河、赛博马克。
-          </p>
+          <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={`${frame} max-h-[260px] max-w-[720px]`} />
         </li>
       </ul>
       {linked ? (

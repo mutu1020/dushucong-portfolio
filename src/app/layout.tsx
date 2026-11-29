@@ -34,6 +34,8 @@ const fontFaces = [
   )
   .join("");
 
+const displayFace = `@font-face{font-family:"ZCOOL XiaoWei";src:url("${assetUrl("/fonts/zcool-xiaowei-display.ttf")}") format("truetype");font-weight:400;font-style:normal;font-display:swap;}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,7 +44,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={`${geist.variable} ${mono.variable}`}>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: fontFaces }} />
+        <style dangerouslySetInnerHTML={{ __html: fontFaces + displayFace }} />
       </head>
       <body className="min-h-screen bg-[#F2EFE9] text-[#1C1B19] antialiased">
         <div className="grain" aria-hidden />
