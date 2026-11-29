@@ -23,7 +23,6 @@ const featuredOrder = [
   "libtv-ai-portrait",
   "duxinshu-storyboard",
   "find-the-next-story",
-  "a-system-for-ideas",
   "style-library",
   "visual-materials",
   "asset-library",

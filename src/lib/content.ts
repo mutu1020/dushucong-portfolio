@@ -129,18 +129,6 @@ export const works: Work[] = [
     practice: true,
   },
   {
-    index: "05",
-    slug: "a-system-for-ideas",
-    title: "素材与知识管理",
-    navTitle: "素材与知识管理",
-    cardEn: "A SYSTEM\nFOR IDEAS",
-    figures: ["06-knowledge-archive", "06-learning-index"],
-    category: "工作方法",
-    filedAs: "工作方法 / 2026 作品集",
-    tone: "slate",
-    practice: true,
-  },
-  {
     index: "06",
     slug: "visual-materials",
     title: "封面与内容视觉物料",
