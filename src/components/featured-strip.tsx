@@ -48,6 +48,124 @@ function metricsFor(stageW: number): StripMetrics {
   return { cardW, cardH, radius, step, limit: sides + 0.4, pitch };
 }
 
+const emojiSteps = [
+  "选题判断",
+  "打磨钩子",
+  "搭结构脚本",
+  "把 IP 的专业知识，转化成普通人听得懂的口播稿",
+  "剪辑包装",
+  "上线后数据复盘",
+];
+
+const emojiMetrics = [
+  { value: "70", unit: "万", label: "播放" },
+  { value: "1.4", unit: "万", label: "赞" },
+  { value: "1.3", unit: "万", label: "收藏" },
+  { value: "2000+", unit: "", label: "转发" },
+];
+
+const emojiBeats = [
+  { title: "开头", body: "15–20 秒用「避雷」拆解一个副业，并讲清楚全程要讲什么。" },
+  { title: "中途", body: "留人只有两处。" },
+  { title: "结尾", body: "引发互动，打包评论拿走。" },
+];
+
+const researchMetrics = [
+  { value: "515", label: "视频总数" },
+  { value: "12", label: "达人数量" },
+  { value: "1557.6 万", label: "累计点赞" },
+  { value: "445.1 万", label: "累计收藏" },
+  { value: "39.3 万", label: "累计评论" },
+  { value: "285.4 万", label: "累计分享" },
+];
+
+const voiceoverCopy = [
+  "思维导图展示策划层，分镜表展示执行层，前后呼应，比单独放两张零散图更能体现完整能力链。",
+  "选题角度、景别 / 机位 / 画面 / 台词 / 音效花字、口播文案节奏、后期包装点设计。",
+];
+
+function DetailCopy({ id }: { id: string }) {
+  if (id === "ai-custom-emoji") {
+    return (
+      <div className="mt-4 space-y-4 text-sm leading-7 text-[#f6eddf]/85">
+        <p>
+          AI定制表情包教程 · @彬彬AI说
+          <span className="mt-1 block text-[#f6eddf]/65">「AI定制表情包？3步拆解，终极教程！」 / 「NanoBanana 定制表情包」</span>
+        </p>
+        <p>在这个热点出现的时候，借助 NanoBanana，把这个工具拆解成普通人也能照着做的流程，让观众愿意跟着操作、收藏。</p>
+        <ul className="grid grid-cols-2 gap-3">
+          {emojiMetrics.map((item) => (
+            <li key={item.label}>
+              <p className="text-xl tracking-tight text-[#f6eddf]">
+                {item.value}
+                {item.unit ? <span className="ml-1 text-[0.7em]">{item.unit}</span> : null}
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.14em] text-[#e5ca7e]">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+        <p>独立负责整个内容制作。</p>
+        <ol className="space-y-2">
+          {emojiSteps.map((step, index) => (
+            <li key={step}>
+              <span className="mr-2 font-mono text-[10px] tracking-[0.14em] text-[#e5ca7e]">{String(index + 1).padStart(2, "0")}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <ol className="space-y-3">
+          {emojiBeats.map((beat) => (
+            <li key={beat.title}>
+              <p className="text-[#f6eddf]">{beat.title}</p>
+              <p className="text-[#f6eddf]/75">{beat.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+
+  if (id === "libtv-ai-portrait" || id === "duxinshu-storyboard") {
+    return (
+      <div className="mt-4 space-y-3 text-sm leading-7 text-[#f6eddf]/85">
+        {voiceoverCopy.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === "find-the-next-story") {
+    return (
+      <div className="mt-4">
+        <p className="text-sm leading-7 text-[#f6eddf]/85">竞品达人视频数据全景</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3">
+          {researchMetrics.map((item) => (
+            <li key={item.label}>
+              <p className="text-xl tracking-tight text-[#f6eddf]">{item.value}</p>
+              <p className="font-mono text-[10px] tracking-[0.14em] text-[#e5ca7e]">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (id === "visual-materials") {
+    return <p className="mt-4 text-sm leading-7 text-[#f6eddf]/85">三张物料原图。图中的账号、封面与参考画面不作为本站署名作品。</p>;
+  }
+
+  if (id === "asset-library") {
+    return <p className="mt-4 text-sm leading-7 text-[#f6eddf]/85">网站列表和曲目封面是收集的音乐与音效素材库，不是本站署名的原创作品。</p>;
+  }
+
+  if (id === "style-library") {
+    return <p className="mt-4 text-sm leading-7 text-[#f6eddf]/85">341 种风格提示词，可检索、可复制；193 张静帧。</p>;
+  }
+
+  return null;
+}
+
 function ViewLink({ panel }: { panel: GalleryPanel }) {
   const className = "font-mono text-[11px] tracking-[0.16em] text-[#e5ca7e]";
   if (panel.external) {
@@ -228,7 +346,7 @@ export function FeaturedStrip({ panels }: { panels: GalleryPanel[] }) {
             返回
           </button>
         </div>
-        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(180px,0.55fr)]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(180px,0.55fr)]">
           {panel.video ? (
             <video
               key={panel.id}
@@ -247,13 +365,14 @@ export function FeaturedStrip({ panels }: { panels: GalleryPanel[] }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={panel.image} alt="" className="max-h-[68vh] w-full rounded-2xl bg-black object-contain ring-1 ring-white/15" />
           )}
-          <div>
+          <div className="max-h-[68vh] overflow-y-auto overscroll-contain pr-1">
             <h3 className="text-3xl leading-tight text-[#f6eddf] sm:text-4xl">{panel.title}</h3>
-            {panel.metric ? (
+            {panel.metric && panel.id !== "ai-custom-emoji" ? (
               <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-[#e5ca7e]">
                 {panel.metric.value} · {panel.metric.label}
               </p>
             ) : null}
+            <DetailCopy id={panel.id} />
             <p className="mt-6">
               <ViewLink panel={panel} />
             </p>
