@@ -44,7 +44,7 @@ export default function RootLayout({
       <head>
         <style dangerouslySetInnerHTML={{ __html: fontFaces }} />
       </head>
-      <body className="min-h-screen bg-[#050913] text-[#f6eddf] antialiased">
+      <body className="min-h-screen bg-[#0B0B0C] text-[#F2EFE9] antialiased">
         <div className="grain" aria-hidden />
         {children}
       </body>
