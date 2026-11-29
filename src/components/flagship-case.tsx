@@ -50,8 +50,8 @@ export function FlagshipCase({
         </Title>
       </header>
 
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
-        <figure>
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
+        <figure className="mx-auto w-36 sm:w-44 lg:mx-0 lg:w-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetUrl("/works/case/05-douyin-nanobanana-emoji.jpg")}
@@ -129,6 +129,9 @@ export function FlagshipCase({
           <li className="w-24 sm:w-28">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
+            <p className="mt-2 text-xs leading-5 text-[#3F3D39]">
+              剪辑包装。片上标题「<Mark>把经验变成AI可执行的系统</Mark>」「<Mark>能力决定了AI能做多快</Mark>」。
+            </p>
           </li>
           <li className="w-16 sm:w-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -140,9 +143,6 @@ export function FlagshipCase({
           </li>
         </ul>
         <div className="max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39]">
-          <p>
-            剪辑包装。片上标题是「<Mark>把经验变成AI可执行的系统</Mark>」和「<Mark>能力决定了AI能做多快</Mark>」，不是 NanoBanana 定制表情包成片。
-          </p>
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">复用</p>
           <p className="text-base text-[#1C1B19]">同一个结构反复用，证明可行性。</p>
           <p>

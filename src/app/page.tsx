@@ -11,11 +11,8 @@ import {
   education,
   libraryModule,
   profile,
-  profileBody,
   statement,
-  systemCards,
   textPortfolioModule,
-  timelineEntries,
   works,
   type Work,
 } from "@/lib/content";
@@ -107,9 +104,14 @@ export default function HomePage() {
         </ul>
 
         <div className="mt-12">
-          <h2 className="text-2xl text-[#1C1B19]">《AIGC作品短片》</h2>
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-2xl text-[#1C1B19]">《AIGC作品短片》</h2>
+            <Link href="/films" className="font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">
+              全部短片
+            </Link>
+          </div>
           <div className="mt-4">
-            <FilmGrid />
+            <FilmGrid featured />
           </div>
         </div>
 
@@ -119,22 +121,6 @@ export default function HomePage() {
             <MethodBoards />
           </div>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <div className="max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39]">
-          {profileBody.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {systemCards.map((card) => (
-            <li key={card.title} className="text-sm leading-7 text-[#3F3D39]">
-              <p className="text-[#1C1B19]">{card.title}</p>
-              <p className="mt-1">{card.body}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="timeline" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -149,16 +135,6 @@ export default function HomePage() {
               <h3 className="mt-2 text-2xl text-[#1C1B19]">{entry.title}</h3>
               <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#5C5954]">{entry.meta}</p>
               <p className="mt-3 text-sm leading-7 text-[#3F3D39]">{entry.body}</p>
-            </li>
-          ))}
-          {timelineEntries.map((entry) => (
-            <li key={entry.rail + entry.title}>
-              <Link href={entry.href} className="block rounded-2xl border border-black/10 bg-[#FFFFFF] p-5 sm:p-6 hover:border-black/15">
-                <p className="font-mono text-[11px] tracking-[0.18em] text-[#7A6244]">{entry.rail}</p>
-                <h3 className="mt-2 text-2xl text-[#1C1B19]">{entry.title}</h3>
-                <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#5C5954]">{entry.meta}</p>
-                <p className="mt-3 text-sm leading-7 text-[#3F3D39]">{entry.body}</p>
-              </Link>
             </li>
           ))}
         </ol>

@@ -1,5 +1,5 @@
 import { assetUrl } from "@/lib/base-path";
-import { careerEntries, education, profile } from "@/lib/content";
+import { careerEntries, profile } from "@/lib/content";
 
 export function HeroPortal() {
   const latest = careerEntries[0];
@@ -13,22 +13,20 @@ export function HeroPortal() {
         <p className="mt-4 max-w-xl text-sm leading-7 text-[#3F3D39] sm:text-base">
           独立负责整个内容制作：选题判断、打磨钩子、搭结构脚本、把 IP 的专业知识，转化成普通人听得懂的口播稿、剪辑包装、上线后数据复盘。
         </p>
-        <p className="mt-3 text-sm text-[#5C5954]">{education}</p>
         <div className="mt-6 max-w-xl border-t border-black/10 pt-4">
           <p className="font-mono text-[11px] tracking-[0.16em] text-[#5C5954]">{latest.rail}</p>
           <p className="mt-2 text-lg leading-snug text-[#1C1B19]">{latest.title}</p>
           <p className="mt-1 text-sm text-[#3F3D39]">{latest.meta}</p>
         </div>
       </div>
-      <video
-        className="aspect-video w-full rounded-2xl bg-[#F7F5F1] object-contain ring-1 ring-black/10"
-        aria-label="AI 定制表情包"
-        controls
-        playsInline
-        preload="metadata"
-        poster={assetUrl("/works/emoji-banana-pro-poster.jpg")}
-        src={assetUrl("/works/emoji-banana-pro.mp4")}
-      />
+      <figure className="mx-auto w-36 sm:w-44 lg:mx-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={assetUrl("/works/emoji-banana-pro-poster.jpg")}
+          alt="AI 定制表情包"
+          className="h-auto w-full rounded-2xl bg-[#F7F5F1] object-contain ring-1 ring-black/10"
+        />
+      </figure>
     </section>
   );
 }

@@ -32,13 +32,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function WorkPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  if (slug === "juxinshu-storyboard") redirect("/works/duxinshu-storyboard");
+  if (slug === "juxinshu-storyboard" || slug === "duxinshu-storyboard") redirect("/works/libtv-ai-portrait");
   const work = getWork(slug);
   if (!work) notFound();
-  const next = getNextWork(work.slug);
+  let next = getNextWork(work.slug);
+  if (next.slug === "duxinshu-storyboard") next = getNextWork(next.slug);
   const cover = resolveFigures(work.figures)[0];
   const hasFilm = work.slug === "ai-custom-emoji";
-  const isVoiceover = work.slug === "libtv-ai-portrait" || work.slug === "duxinshu-storyboard";
+  const isVoiceover = work.slug === "libtv-ai-portrait";
+  const isResearch = work.slug === "find-the-next-story";
   const isAssetLibrary = work.slug === "asset-library";
   const frames = (work.shots ?? [])
     .map((shot) => ({ ...shot, src: shot.figure ? resolveFigure(shot.figure) : undefined }))
@@ -88,7 +90,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             ))}
           </div>
         </div>
-      ) : hasFilm || isVoiceover ? null : (
+      ) : hasFilm || isVoiceover || isResearch ? null : (
       <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 pb-8 pt-2 sm:px-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)]">
         {cover ? (
           <figure className={`overflow-hidden rounded-[1.25rem] ring-1 ring-black/10 ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`}>
@@ -138,7 +140,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
         </div>
       ) : null}
 
-      {!isAssetLibrary && !isVoiceover && (frames.length > 0 || extra.length > 0) ? (
+      {!isAssetLibrary && !isVoiceover && !isResearch && (frames.length > 0 || extra.length > 0) ? (
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6">
           {frames.map((shot) => (
             <figure key={shot.code} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">

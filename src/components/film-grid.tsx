@@ -1,6 +1,7 @@
 import { assetUrl } from "@/lib/base-path";
+import { FilmPoster } from "@/components/film-poster";
 
-const films = [
+export const films = [
   {
     id: "01-novagrid-xinyue",
     title: "新曜能源 NovaGrid",
@@ -75,15 +76,27 @@ const films = [
   },
 ] as const;
 
-export function FilmGrid() {
+const homeIds = [
+  "01-novagrid-xinyue",
+  "06-mengniu",
+  "emoji-banana-pro",
+  "09-powall-ai-rewrite",
+  "07-ai-drama-weiwandai",
+  "03-ai-drama-gufeng-a",
+];
+
+export function FilmGrid({ featured = false }: { featured?: boolean }) {
+  const list = featured ? films.filter((film) => homeIds.includes(film.id)) : films;
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {films.map((film) => (
-        <li key={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
-          <figure>
-            <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[#F7F5F1]">
+      {list.map((film) => (
+        <li key={film.id} id={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
+          {featured ? (
+            <FilmPoster title={film.title} src={film.src} poster={film.poster} />
+          ) : (
+            <figure>
               <video
-                className="h-full w-full object-contain"
+                className="aspect-video w-full rounded-xl bg-[#F7F5F1] object-contain"
                 controls
                 playsInline
                 preload="metadata"
@@ -91,9 +104,9 @@ export function FilmGrid() {
                 src={assetUrl(film.src)}
                 aria-label={film.title}
               />
-            </div>
-            <figcaption className="mt-3 text-sm text-[#1C1B19]">{film.title}</figcaption>
-          </figure>
+              <figcaption className="mt-3 text-sm text-[#1C1B19]">{film.title}</figcaption>
+            </figure>
+          )}
         </li>
       ))}
     </ul>
