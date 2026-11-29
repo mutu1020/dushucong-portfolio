@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { assetUrl } from "@/lib/base-path";
 import { FlagshipCase, ResearchOverview } from "@/components/flagship-case";
+import { VoiceoverCase } from "@/components/voiceover-case";
 import { assetLibraryImages, getNextWork, getWork, works } from "@/lib/content";
 import { resolveFigure, resolveFigures } from "@/lib/stills";
 
@@ -37,6 +38,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const next = getNextWork(work.slug);
   const cover = resolveFigures(work.figures)[0];
   const hasFilm = work.slug === "ai-custom-emoji";
+  const isVoiceover = work.slug === "libtv-ai-portrait" || work.slug === "duxinshu-storyboard";
   const isAssetLibrary = work.slug === "asset-library";
   const assetSpans = [
     "md:col-span-8",
@@ -94,7 +96,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
             ))}
           </div>
         </div>
-      ) : hasFilm ? null : (
+      ) : hasFilm || isVoiceover ? null : (
       <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 pb-8 pt-2 sm:px-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)]">
         {cover ? (
           <figure className={`overflow-hidden rounded-[1.25rem] ring-1 ring-black/10 ${scenes[work.slug] ?? "bg-[#F7F5F1]"}`}>
@@ -133,13 +135,18 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <FlagshipCase linked={false} heading="h1" showFilm />
         </div>
       ) : null}
+      {isVoiceover ? (
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <VoiceoverCase heading="h1" />
+        </div>
+      ) : null}
       {work.slug === "find-the-next-story" ? (
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <ResearchOverview />
         </div>
       ) : null}
 
-      {!isAssetLibrary && (frames.length > 0 || extra.length > 0) ? (
+      {!isAssetLibrary && !isVoiceover && (frames.length > 0 || extra.length > 0) ? (
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6">
           {frames.map((shot) => (
             <figure key={shot.code} className="grid items-start gap-6 lg:grid-cols-[minmax(200px,420px)_minmax(0,1fr)] lg:gap-10">

@@ -5,6 +5,7 @@ import { ContactDesk } from "@/components/contact-desk";
 import { FilmGrid } from "@/components/film-grid";
 import { FlagshipCase, ResearchOverview } from "@/components/flagship-case";
 import { HeroPortal } from "@/components/hero-portal";
+import { VoiceoverCase } from "@/components/voiceover-case";
 import { MethodBoards } from "@/components/method-boards";
 import {
   careerEntries,
@@ -30,8 +31,6 @@ const featuredOrder = [
   "asset-library",
 ];
 
-const pairedSlugs = ["libtv-ai-portrait", "duxinshu-storyboard"] as const;
-
 function coverFor(work: Work) {
   return work.cover || resolveFigures(work.figures)[0] || "";
 }
@@ -42,13 +41,6 @@ export default function HomePage() {
     ...works.map((work) => [work.slug, work] as const),
     [libraryModule.slug, libraryModule],
   ]);
-  const paired = pairedSlugs.flatMap((slug) => {
-    const work = catalog.get(slug);
-    if (!work) return [];
-    const images = resolveFigures(work.figures);
-    if (images.length === 0) return [];
-    return [{ work, images }];
-  });
   const panels = featuredOrder.flatMap((slug) => {
     const work = catalog.get(slug);
     const image = work ? coverFor(work) : "";
@@ -88,24 +80,8 @@ export default function HomePage() {
           <FlagshipCase />
           <ResearchOverview linked />
         </div>
-        <div className="mt-10 divide-y divide-black/10 rounded-2xl border border-black/10 bg-white px-4 sm:px-6">
-          {paired.map(({ work, images }) => (
-            <Link key={work.slug} href={`/works/${work.slug}`} className="grid items-start gap-6 py-6 lg:grid-cols-[minmax(200px,380px)_minmax(0,1fr)] lg:gap-10">
-              <div className="space-y-4">
-                {images.map((src) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" className="max-h-[280px] w-full rounded-[1.15rem] bg-[#F7F5F1] object-contain object-left ring-1 ring-black/10" />
-                ))}
-              </div>
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.18em] text-[#5C5954]">{work.filedAs}</p>
-                <h3 className="font-display mt-3 text-4xl leading-tight text-[#1C1B19]">{work.title}</h3>
-                {work.cardEn ? (
-                  <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">{work.cardEn.replaceAll("\n", " ")}</p>
-                ) : null}
-              </div>
-            </Link>
-          ))}
+        <div className="mt-10 rounded-2xl border border-black/10 bg-white px-4 py-6 sm:px-6 sm:py-8">
+          <VoiceoverCase />
         </div>
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {panels.map((panel) => {
