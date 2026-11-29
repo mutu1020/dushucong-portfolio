@@ -128,7 +128,6 @@ export default function HomePage() {
       <section id="system" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="border-b border-black/10 pb-6">
           <h2 className="theme-plate text-3xl leading-tight sm:text-4xl">我会什么</h2>
-          <p className="mt-4 max-w-xl text-lg leading-snug text-[#1C1B19]">选题、分镜、研究与方法</p>
         </div>
         <div className="mt-8 max-w-3xl space-y-4 text-sm leading-7 text-[#3F3D39] sm:text-base">
           {profileBody.map((line) => (
