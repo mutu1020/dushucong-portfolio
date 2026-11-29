@@ -94,7 +94,7 @@ export function FlagshipCase({
           </ul>
 
           <p className="mt-8 text-base text-[#1C1B19]">独立负责整个内容制作。</p>
-          <ol className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+          <ol className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-8 sm:gap-y-6 xl:grid-cols-3">
             {steps.map((step, index) => (
               <li key={step} className="border-t border-black/10 pt-3">
                 <p className="font-drama text-2xl leading-none text-[#8C7352]">{String(index + 1).padStart(2, "0")}</p>
@@ -103,7 +103,7 @@ export function FlagshipCase({
             ))}
           </ol>
 
-          <ol className="mt-8 grid gap-x-8 gap-y-6 border-t border-black/10 pt-6 sm:grid-cols-3">
+          <ol className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-black/10 pt-5 sm:mt-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-6 sm:pt-6">
             {beats.map((beat) => (
               <li key={beat.index}>
                 <p className="font-drama text-2xl leading-none text-[#8C7352]">{beat.index}</p>
@@ -191,8 +191,7 @@ export function ResearchOverview({ variant = "full" }: { variant?: "teaser" | "f
 
   return (
     <div>
-      <p className="font-mono text-[11px] tracking-[0.18em] text-[#5C5954]">选题与账号研究</p>
-      <h2 className="mt-2 text-3xl text-[#1C1B19] sm:text-4xl">竞品达人视频数据全景</h2>
+      <h2 className="text-3xl text-[#1C1B19] sm:text-4xl">选题与账号研究</h2>
       <ul className="mt-8 space-y-6">
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}

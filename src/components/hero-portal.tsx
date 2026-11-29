@@ -5,7 +5,7 @@ export function HeroPortal() {
   const latest = careerEntries[0];
 
   return (
-    <section id="hero" className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)]">
+    <section id="hero" className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)]">
       <div>
         <p className="font-mono text-[11px] tracking-[0.22em] text-[#5C5954]">PORTFOLIO</p>
         <h1 className="mt-3 text-5xl font-medium tracking-tight text-[#1C1B19] sm:text-6xl">{profile.nameZh}</h1>

@@ -54,7 +54,7 @@ export default function HomePage() {
         <FlagshipCase />
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
         <div className="grid items-stretch gap-4 md:grid-cols-2">
           <ResearchOverview variant="teaser" />
           <Link href="/works/libtv-ai-portrait" className="block rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
@@ -64,12 +64,12 @@ export default function HomePage() {
             <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">查看案例</p>
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-3 grid grid-cols-2 items-start gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-4">
           {panels.map((panel) => {
             const card = (
               <figure className="flex h-full flex-col rounded-2xl border border-black/10 bg-white p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={panel.image} alt="" className="aspect-video w-full rounded-xl bg-[#F7F5F1] object-contain" />
+                <img src={panel.image} alt="" className="aspect-video w-full rounded-xl bg-[#F7F5F1] object-cover" />
                 <figcaption className="mt-3 text-sm text-[#1C1B19]">{panel.title}</figcaption>
               </figure>
             );
@@ -103,7 +103,7 @@ export default function HomePage() {
           </li>
         </ul>
 
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-2xl text-[#1C1B19]">《AIGC作品短片》</h2>
             <Link href="/films" className="font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">
@@ -115,7 +115,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <h2 className="text-2xl text-[#1C1B19]">《完整工作流》</h2>
           <div className="mt-4">
             <MethodBoards />
@@ -123,7 +123,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="timeline" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section id="timeline" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         <div className="border-b border-black/10 pb-4">
           <h2 className="text-2xl text-[#1C1B19]">经历</h2>
           <p className="mt-2 text-sm text-[#3F3D39]">{education}，以及三段编导与运营任职。</p>

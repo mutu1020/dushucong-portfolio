@@ -88,9 +88,13 @@ const homeIds = [
 export function FilmGrid({ featured = false }: { featured?: boolean }) {
   const list = featured ? films.filter((film) => homeIds.includes(film.id)) : films;
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={featured ? "grid grid-cols-2 items-start gap-3 sm:gap-4 lg:grid-cols-3" : "grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
       {list.map((film) => (
-        <li key={film.id} id={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
+        <li
+          key={film.id}
+          id={film.id}
+          className={`rounded-2xl border border-black/10 bg-[#FFFFFF] p-3 ${featured && film.id === "emoji-banana-pro" ? "w-max max-w-full justify-self-start" : ""}`}
+        >
           {featured ? (
             <FilmPoster
               title={film.title}
