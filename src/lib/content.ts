@@ -77,10 +77,10 @@ export const works: Work[] = [
     category: "已发布作品",
     filedAs: "已发布作品 / 2025",
     tone: "sand",
-    metric: { value: "70 万", label: "自然播放量 · 作品总记录" },
+    metric: { value: "70 万", label: "自然播放量" },
     figures: ["01-ai-emoji-finished-frames", "01-ai-emoji-publish-record"],
     shots: [
-      { code: "DS-W001-S01", label: "成片画面 / 团队完成", figure: "01-ai-emoji-finished-frames" },
+      { code: "DS-W001-S01", label: "成片画面", figure: "01-ai-emoji-finished-frames" },
       { code: "DS-W001-S02", label: "作品发布记录", figure: "01-ai-emoji-publish-record" },
     ],
     play: true,
