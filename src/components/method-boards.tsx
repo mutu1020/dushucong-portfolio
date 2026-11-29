@@ -19,7 +19,7 @@ export function MethodBoards() {
               alt={board.title}
               className="h-auto w-full rounded-[1.15rem] ring-1 ring-black/10"
             />
-            <figcaption className="mt-3 text-sm text-[#1C1B19]">{board.title}</figcaption>
+            <figcaption className="mt-3 text-sm text-[#f6eddf]">{board.title}</figcaption>
           </figure>
         </li>
       ))}
