@@ -10,7 +10,7 @@ export function VoiceoverCase({ heading = "h2" }: { heading?: "h1" | "h2" }) {
 
   return (
     <div>
-      <Title className="theme-plate text-3xl leading-tight sm:text-4xl">「AI 科技口播短视频项目」案例</Title>
+      <Title className="text-3xl leading-tight text-[#1C1B19] sm:text-4xl">「AI 科技口播短视频项目」案例</Title>
       <div className="mt-5 max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39] sm:text-base">
         <p>思维导图展示策划层，分镜表展示执行层，前后呼应，比单独放两张零散图更能体现完整能力链。</p>
         <p>选题角度、景别 / 机位 / 画面 / 台词 / 音效花字、口播文案节奏、后期包装点设计。</p>

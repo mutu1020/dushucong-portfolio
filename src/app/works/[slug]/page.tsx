@@ -40,14 +40,6 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
   const hasFilm = work.slug === "ai-custom-emoji";
   const isVoiceover = work.slug === "libtv-ai-portrait" || work.slug === "duxinshu-storyboard";
   const isAssetLibrary = work.slug === "asset-library";
-  const assetSpans = [
-    "md:col-span-8",
-    "md:col-span-4 md:mt-16",
-    "md:col-span-6 md:-mt-4",
-    "md:col-span-6 md:mt-10",
-    "md:col-span-5 md:col-start-2 md:mt-2",
-    "md:col-span-7 md:mt-12",
-  ];
   const frames = (work.shots ?? [])
     .map((shot) => ({ ...shot, src: shot.figure ? resolveFigure(shot.figure) : undefined }))
     .filter((shot) => shot.src);
@@ -81,11 +73,11 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="theme-plate mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">{work.title}</h1>
+          <h1 className="mt-4 max-w-xl font-drama text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
           {work.note ? <p className="mt-6 max-w-xl text-base leading-8 text-[#3F3D39]">{work.note}</p> : null}
-          <div className="mt-10 grid grid-cols-1 items-start gap-x-5 gap-y-8 md:grid-cols-12">
-            {assetLibraryImages.map((file, index) => (
-              <figure key={file} className={`overflow-hidden rounded-[1.35rem] bg-[#F7F5F1] ring-1 ring-black/10 ${assetSpans[index] ?? "md:col-span-6"}`}>
+          <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {assetLibraryImages.map((file) => (
+              <figure key={file} className="overflow-hidden rounded-[1.35rem] bg-[#F7F5F1] ring-1 ring-black/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetUrl(file)}
@@ -114,7 +106,7 @@ export default async function WorkPage({ params }: { params: Promise<Params> }) 
           <p className="font-mono text-[11px] tracking-[0.22em] text-[#8C7352]">
             {work.index} / {work.filedAs}
           </p>
-          <h1 className="theme-plate mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">{work.title}</h1>
+          <h1 className="mt-4 max-w-xl font-drama text-4xl leading-tight text-[#1C1B19] sm:text-5xl">{work.title}</h1>
           {work.cardEn ? (
             <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#8C7352]">{work.cardEn.replaceAll("\n", " ")}</p>
           ) : null}

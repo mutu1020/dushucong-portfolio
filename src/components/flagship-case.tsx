@@ -45,7 +45,7 @@ export function FlagshipCase({
     <div>
       <header className="border-b border-black/10 pb-5">
         <p className="font-mono text-[11px] tracking-[0.28em] text-[#7A6244]">DS-W001</p>
-        <Title className="theme-plate font-display mt-3 text-[clamp(4.5rem,9vw,7.25rem)] leading-[0.9] tracking-tight">
+        <Title className="font-display mt-3 text-[clamp(4.25rem,8vw,6.5rem)] leading-[0.9] tracking-tight text-[#1C1B19]">
           代表作品
         </Title>
       </header>
@@ -124,22 +124,22 @@ export function FlagshipCase({
         </div>
       </div>
 
-      <div className="mt-12 border-t border-black/10 pt-8">
-        <ul className="grid grid-cols-3 items-start gap-3 sm:gap-4">
-          <li>
+      <div className="mt-12 grid items-start gap-6 border-t border-black/10 pt-8 lg:grid-cols-[auto_minmax(0,1fr)]">
+        <ul className="flex items-start gap-3">
+          <li className="w-24 sm:w-28">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className={still} />
+            <img src={assetUrl("/works/case/02-production-monitor.png")} alt="" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
           </li>
-          <li>
+          <li className="w-16 sm:w-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/case/04-douyin-newyear-wallpaper.jpg")} alt="今天要避雷的是" className={still} />
+            <img src={assetUrl("/works/case/04-douyin-newyear-wallpaper.jpg")} alt="今天要避雷的是" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
           </li>
-          <li>
+          <li className="w-16 sm:w-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetUrl("/works/case/03-douyin-ai-batch-images.jpg")} alt="我拍的 / AI改的" className={still} />
+            <img src={assetUrl("/works/case/03-douyin-ai-batch-images.jpg")} alt="我拍的 / AI改的" className="h-auto w-full rounded-lg object-contain ring-1 ring-black/10" />
           </li>
         </ul>
-        <div className="mt-6 max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39]">
+        <div className="max-w-3xl space-y-3 text-sm leading-7 text-[#3F3D39]">
           <p>
             剪辑包装。片上标题是「<Mark>把经验变成AI可执行的系统</Mark>」和「<Mark>能力决定了AI能做多快</Mark>」，不是 NanoBanana 定制表情包成片。
           </p>
@@ -162,13 +162,38 @@ export function FlagshipCase({
   );
 }
 
-export function ResearchOverview({ linked = false }: { linked?: boolean }) {
+const researchMetrics = [
+  { value: "515", label: "视频总数" },
+  { value: "12", label: "达人数量" },
+  { value: "1557.6 万", label: "累计点赞" },
+  { value: "445.1 万", label: "累计收藏" },
+  { value: "39.3 万", label: "累计评论" },
+  { value: "285.4 万", label: "累计分享" },
+];
+
+export function ResearchOverview({ variant = "full" }: { variant?: "teaser" | "full" }) {
+  if (variant === "teaser") {
+    return (
+      <Link href="/works/find-the-next-story" className="block h-full rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
+        <p className="font-mono text-[11px] tracking-[0.18em] text-[#5C5954]">选题与账号研究</p>
+        <h3 className="mt-2 text-2xl text-[#1C1B19]">竞品达人视频数据全景</h3>
+        <ul className="mt-4 grid grid-cols-3 gap-3">
+          {researchMetrics.map((item) => (
+            <li key={item.label}>
+              <p className="text-lg text-[#1C1B19]">{item.value}</p>
+              <p className="mt-1 text-[10px] tracking-[0.12em] text-[#5C5954]">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">查看</p>
+      </Link>
+    );
+  }
+
   return (
-    <div className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-5 sm:p-8">
-      <div className="theme-plate">
-        <p className="font-mono text-[11px] tracking-[0.18em]">选题与账号研究</p>
-        <h3 className="mt-1 text-3xl leading-tight sm:text-4xl">竞品达人视频数据全景</h3>
-      </div>
+    <div>
+      <p className="font-mono text-[11px] tracking-[0.18em] text-[#5C5954]">选题与账号研究</p>
+      <h2 className="mt-2 text-3xl text-[#1C1B19] sm:text-4xl">竞品达人视频数据全景</h2>
       <ul className="mt-8 space-y-6">
         <li>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -187,13 +212,6 @@ export function ResearchOverview({ linked = false }: { linked?: boolean }) {
           <img src={assetUrl("/works/research/03-keji-xia-lai-le.png")} alt="科技侠来了" className={still} />
         </li>
       </ul>
-      {linked ? (
-        <p className="mt-4">
-          <Link href="/works/find-the-next-story" className="font-mono text-[11px] tracking-[0.16em] text-[#7A6244]">
-            查看案例
-          </Link>
-        </p>
-      ) : null}
     </div>
   );
 }

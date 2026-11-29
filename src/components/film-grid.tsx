@@ -77,7 +77,7 @@ const films = [
 
 export function FilmGrid() {
   return (
-    <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {films.map((film) => (
         <li key={film.id} className="rounded-2xl border border-black/10 bg-[#FFFFFF] p-3">
           <figure>
